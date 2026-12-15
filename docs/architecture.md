@@ -14,9 +14,9 @@ Keep credentials in n8n's credential store. Sanitize workflow exports before com
 
 ## Data and validation
 
-Schemas use JSON Schema Draft 2020-12. Stable identifiers and explicit structured fields make later PostgreSQL migration possible without introducing a database or migration framework now. The schemas describe data contracts, not a complete relational model.
+Schemas use JSON Schema Draft 2020-12. Candidate profile evidence items have stable, profile-unique `evidence_id` values in lowercase hyphen-separated format (for example, `experience-sql-learning`); preserve an ID when updating the same item. Analysis references use the same format. Professional experience, training, and ongoing learning are distinguished from professional, personal, and association projects. Projects capture responsibilities, technologies, and outcomes. Full name is optional. These structured fields make later PostgreSQL migration possible without introducing a database or migration framework now. The schemas describe data contracts, not a complete relational model.
 
-There are no project runtime dependencies. For development, validate example JSON with a Draft 2020-12-compatible validator available in the environment. This is a development check, not a runtime dependency.
+Python and `jsonschema` are development-only validation tools and are not runtime requirements. `scripts/validate_data.py` checks schema definitions against their declared drafts and validates synthetic JSON examples. Separate semantic checks ensure analysis/profile IDs match, evidence IDs are unique within a profile, and analysis references resolve to that profile. Future workflows must validate both input and output against the contracts and enforce semantic integrity at runtime; they need not use Python. Schemas remain technology-independent JSON Schema Draft 2020-12 contracts.
 
 Treat external job descriptions as untrusted input. Treat LLM output as untrusted too: parse it, validate its structure against the schema, and have a person review its claims before use. Schema validity does not establish factual accuracy or safety.
 

@@ -2,26 +2,30 @@
   "analysis_id": "analysis-example-001",
   "profile_id": "candidate-example-001",
   "recommendation": "possible_fit",
-  "summary": "The example profile supports Python and technical writing experience. SQL experience is not documented, and Finnish proficiency may not meet the employer's needs.",
+  "summary": "The profile supports Python and technical writing. SQL appears as ongoing learning, not professional database experience; the required Finnish level is unclear.",
   "matches": [
     {
       "requirement": "Use Python to clean and analyze datasets",
-      "evidence": "The profile says Python was used for data-cleaning scripts in a university project."
+      "evidence": "The profile says Python was used for data-cleaning scripts in a university project.",
+      "evidence_ids": ["skill-python", "project-data-cleaning"]
     },
     {
       "requirement": "Explain findings and contribute to documentation",
-      "evidence": "The profile describes writing setup and user documentation for a student software project."
+      "evidence": "The profile describes writing setup and user documentation for a student software project.",
+      "evidence_ids": ["skill-technical-writing", "project-data-cleaning"]
     }
   ],
   "gaps": [],
   "unknowns": [
     {
       "requirement": "Familiarity with relational databases",
-      "reason": "The candidate profile does not mention database experience."
+      "reason": "The profile records ongoing SQL practice, but does not establish professional relational database experience or the proficiency required for this role.",
+      "evidence_ids": ["experience-sql-learning"]
     },
     {
       "requirement": "Finnish language skills sufficient for the role",
-      "reason": "The profile lists Finnish as basic, but the job description does not specify a required level."
+      "reason": "The profile lists Finnish as basic, but the job description does not specify a required level.",
+      "evidence_ids": ["language-finnish"]
     }
   ],
   "human_review_required": true

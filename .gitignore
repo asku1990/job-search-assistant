@@ -17,4 +17,6 @@ n8n_data/
 *.tmp
 __pycache__/
 .venv/
+.pytest_cache/
+*.py[cod]
 node_modules/

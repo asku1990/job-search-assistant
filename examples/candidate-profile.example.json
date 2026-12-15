@@ -1,28 +1,68 @@
 {
   "profile_id": "candidate-example-001",
-  "full_name": "Alex Example",
   "summary": "Synthetic example candidate with experience in software development and data analysis.",
   "skills": [
     {
+      "evidence_id": "skill-python",
       "name": "Python",
       "evidence": "Used Python to build data-cleaning scripts in a university project."
     },
     {
+      "evidence_id": "skill-technical-writing",
       "name": "Technical writing",
       "evidence": "Wrote setup and user documentation for a student software project."
     }
   ],
   "experience": [
     {
+      "evidence_id": "experience-junior-developer",
+      "experience_type": "professional_experience",
       "title": "Junior Developer",
       "organization": "Example Studio",
       "start_date": "2023-06",
       "end_date": "2024-02",
       "description": "Contributed small Python features and tests to an internal reporting tool."
+    },
+    {
+      "evidence_id": "experience-data-course",
+      "experience_type": "training",
+      "title": "Introductory Data Analysis Course",
+      "organization": "Example Learning Centre",
+      "description": "Completed guided exercises in data cleaning and visualization."
+    },
+    {
+      "evidence_id": "experience-sql-learning",
+      "experience_type": "ongoing_learning",
+      "title": "SQL Practice",
+      "organization": "Self-directed",
+      "description": "Currently practicing SQL queries using synthetic datasets."
+    }
+  ],
+  "projects": [
+    {
+      "evidence_id": "project-data-cleaning",
+      "title": "Research Data Cleaning Tool",
+      "project_type": "personal_project",
+      "responsibilities": [
+        "Designed the data-cleaning steps",
+        "Wrote usage notes"
+      ],
+      "technologies": ["Python"],
+      "outcomes": ["Produced repeatable cleaned datasets for a synthetic research exercise."]
+    },
+    {
+      "evidence_id": "project-community-website",
+      "title": "Community Website Refresh",
+      "project_type": "association_project",
+      "organization": "Example Community Association",
+      "responsibilities": ["Implemented content updates with volunteer feedback"],
+      "technologies": ["HTML", "CSS"],
+      "outcomes": ["Published a more accessible information page."]
     }
   ],
   "education": [
     {
+      "evidence_id": "education-information-technology",
       "qualification": "Bachelor of Science in Information Technology",
       "institution": "Example University",
       "completion_year": 2023
@@ -30,10 +70,12 @@
   ],
   "languages": [
     {
+      "evidence_id": "language-english",
       "language": "English",
       "level": "Professional working proficiency"
     },
     {
+      "evidence_id": "language-finnish",
       "language": "Finnish",
       "level": "Basic"
     }
