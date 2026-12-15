@@ -25,7 +25,7 @@
         "additionalProperties": false,
         "required": ["evidence_id", "name", "evidence"],
         "properties": {
-          "evidence_id": {"type": "string", "minLength": 1},
+          "evidence_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "name": {"type": "string", "minLength": 1},
           "evidence": {"type": "string", "minLength": 1}
         }
@@ -38,7 +38,7 @@
         "additionalProperties": false,
         "required": ["evidence_id", "experience_type", "title", "organization", "description"],
         "properties": {
-          "evidence_id": {"type": "string", "minLength": 1},
+          "evidence_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "experience_type": {
             "type": "string",
             "enum": ["professional_experience", "training", "ongoing_learning"]
@@ -58,7 +58,7 @@
         "additionalProperties": false,
         "required": ["evidence_id", "title", "project_type", "responsibilities", "technologies", "outcomes"],
         "properties": {
-          "evidence_id": {"type": "string", "minLength": 1},
+          "evidence_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "title": {"type": "string", "minLength": 1},
           "project_type": {
             "type": "string",
@@ -87,7 +87,7 @@
         "additionalProperties": false,
         "required": ["evidence_id", "qualification", "institution"],
         "properties": {
-          "evidence_id": {"type": "string", "minLength": 1},
+          "evidence_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "qualification": {"type": "string", "minLength": 1},
           "institution": {"type": "string", "minLength": 1},
           "completion_year": {"type": "integer", "minimum": 1900, "maximum": 2100}
@@ -101,7 +101,7 @@
         "additionalProperties": false,
         "required": ["evidence_id", "language", "level"],
         "properties": {
-          "evidence_id": {"type": "string", "minLength": 1},
+          "evidence_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "language": {"type": "string", "minLength": 1},
           "level": {"type": "string", "minLength": 1}
         }

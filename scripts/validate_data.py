@@ -2,6 +2,7 @@
 """Validate repository JSON Schemas, examples, and evidence references."""
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,7 @@ PROFILE_EVIDENCE_SECTIONS = (
     "languages",
 )
 ANALYSIS_EVIDENCE_SECTIONS = ("matches", "gaps", "unknowns")
+EVIDENCE_ID_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 class SemanticValidationError(ValueError):
@@ -60,6 +62,10 @@ def collect_evidence_ids(profile: dict[str, Any]) -> set[str]:
     for section in PROFILE_EVIDENCE_SECTIONS:
         for item in profile.get(section, []):
             evidence_id = item["evidence_id"]
+            if not EVIDENCE_ID_PATTERN.fullmatch(evidence_id):
+                raise SemanticValidationError(
+                    f"Invalid evidence_id in {section}: {evidence_id!r}"
+                )
             if evidence_id in evidence_ids:
                 raise SemanticValidationError(
                     f"Duplicate evidence_id across candidate profile: {evidence_id}"
@@ -68,14 +74,23 @@ def collect_evidence_ids(profile: dict[str, Any]) -> set[str]:
     return evidence_ids
 
 
-def validate_analysis_references(
+def validate_analysis_semantics(
     analysis: dict[str, Any], profile: dict[str, Any]
 ) -> None:
-    """Ensure every analysis evidence reference resolves within the profile."""
+    """Check profile identity and evidence references after schema validation."""
+    if analysis["profile_id"] != profile["profile_id"]:
+        raise SemanticValidationError(
+            "Analysis profile_id does not match candidate profile profile_id"
+        )
+
     profile_ids = collect_evidence_ids(profile)
     for section in ANALYSIS_EVIDENCE_SECTIONS:
         for item in analysis.get(section, []):
             for evidence_id in item.get("evidence_ids", []):
+                if not EVIDENCE_ID_PATTERN.fullmatch(evidence_id):
+                    raise SemanticValidationError(
+                        f"Invalid evidence_id in {section}: {evidence_id!r}"
+                    )
                 if evidence_id not in profile_ids:
                     raise SemanticValidationError(
                         f"Unresolved evidence_id in {section}: {evidence_id}"
@@ -101,7 +116,7 @@ def validate_repository(root: Path = ROOT) -> tuple[int, int]:
     profile = examples["candidate-profile.example.json"]
     analysis = examples["suitability-analysis.example.json"]
     collect_evidence_ids(profile)
-    validate_analysis_references(analysis, profile)
+    validate_analysis_semantics(analysis, profile)
     return schema_count, len(EXAMPLE_SCHEMA_PAIRS)
 
 

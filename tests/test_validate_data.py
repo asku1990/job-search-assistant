@@ -55,11 +55,76 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(validate_data.SemanticValidationError):
             validate_data.collect_evidence_ids(duplicate_profile)
 
-    def test_unresolved_analysis_evidence_reference_is_rejected(self):
-        invalid_analysis = copy.deepcopy(self.analysis)
-        invalid_analysis["matches"][0]["evidence_ids"] = ["missing-evidence"]
+    def test_missing_profile_evidence_id_is_rejected(self):
+        invalid_candidate = copy.deepcopy(self.profile)
+        invalid_candidate["skills"][0].pop("evidence_id")
+        with self.assertRaises(ValidationError):
+            validate_data.validate_document(self.profile_schema, invalid_candidate)
+
+    def test_empty_or_invalid_profile_evidence_id_is_rejected(self):
+        for evidence_id in ("", "   ", "Skill_Python"):
+            with self.subTest(evidence_id=evidence_id):
+                invalid_candidate = copy.deepcopy(self.profile)
+                invalid_candidate["skills"][0]["evidence_id"] = evidence_id
+                with self.assertRaises(ValidationError):
+                    validate_data.validate_document(
+                        self.profile_schema, invalid_candidate
+                    )
+
+    def test_invalid_experience_type_is_rejected(self):
+        invalid_candidate = copy.deepcopy(self.profile)
+        invalid_candidate["experience"][0]["experience_type"] = "employment"
+        with self.assertRaises(ValidationError):
+            validate_data.validate_document(self.profile_schema, invalid_candidate)
+
+    def test_missing_or_empty_match_evidence_ids_are_rejected(self):
+        for evidence_ids in (None, []):
+            with self.subTest(evidence_ids=evidence_ids):
+                invalid_analysis = copy.deepcopy(self.analysis)
+                if evidence_ids is None:
+                    invalid_analysis["matches"][0].pop("evidence_ids")
+                else:
+                    invalid_analysis["matches"][0]["evidence_ids"] = evidence_ids
+                with self.assertRaises(ValidationError):
+                    validate_data.validate_document(
+                        validate_data.load_json(
+                            ROOT / "schemas" / "suitability-analysis.schema.json"
+                        ),
+                        invalid_analysis,
+                    )
+
+    def test_analysis_profile_id_must_match_candidate_profile(self):
+        mismatched_analysis = copy.deepcopy(self.analysis)
+        mismatched_analysis["profile_id"] = "different-profile"
         with self.assertRaises(validate_data.SemanticValidationError):
-            validate_data.validate_analysis_references(invalid_analysis, self.profile)
+            validate_data.validate_analysis_semantics(
+                mismatched_analysis, self.profile
+            )
+
+    def test_unresolved_analysis_evidence_references_are_rejected(self):
+        for section in ("matches", "gaps", "unknowns"):
+            with self.subTest(section=section):
+                invalid_analysis = copy.deepcopy(self.analysis)
+                invalid_analysis[section].append(
+                    {
+                        "requirement": "Example requirement",
+                        "evidence": "Example evidence",
+                        "reason": "Example reason",
+                        "evidence_ids": ["missing-evidence"],
+                    }
+                )
+                if section == "matches":
+                    invalid_analysis[section][-1].pop("reason")
+                with self.assertRaises(validate_data.SemanticValidationError):
+                    validate_data.validate_analysis_semantics(
+                        invalid_analysis, self.profile
+                    )
+
+    def test_invalid_analysis_evidence_id_format_is_rejected(self):
+        invalid_analysis = copy.deepcopy(self.analysis)
+        invalid_analysis["matches"][0]["evidence_ids"] = ["  "]
+        with self.assertRaises(validate_data.SemanticValidationError):
+            validate_data.validate_analysis_semantics(invalid_analysis, self.profile)
 
 
 if __name__ == "__main__":

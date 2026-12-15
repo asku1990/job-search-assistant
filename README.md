@@ -27,7 +27,7 @@ Do not modify the existing n8n installation as part of Phase 1. Before using rea
 
 ## Schema validation
 
-Schemas use JSON Schema Draft 2020-12. Python and `jsonschema` are development-time validation dependencies only; future n8n workflows and other applications can use the technology-independent JSON contracts.
+Schemas use JSON Schema Draft 2020-12. Python and `jsonschema` are development-only validation tools, not runtime requirements. Future n8n workflows and other applications can use the technology-independent JSON contracts without depending on Python.
 
 From the repository root, install the validator and run all checks:
 
@@ -39,7 +39,7 @@ python scripts/validate_data.py
 python -m unittest discover -s tests -v
 ```
 
-The script checks each schema against its declared draft, validates every synthetic JSON example, then separately checks profile evidence ID uniqueness and analysis references. No validator is required by an eventual workflow at runtime. See [Architecture](docs/architecture.md).
+The script checks each schema against its declared draft, validates every synthetic JSON example, then separately checks profile identity, evidence ID uniqueness, and analysis references. Future workflows must validate input and output against their contracts and enforce semantic integrity at runtime; they do not need to use Python. See [Architecture](docs/architecture.md).
 
 ## Documentation
 
