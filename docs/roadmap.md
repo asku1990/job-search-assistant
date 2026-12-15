@@ -4,7 +4,11 @@
 
 English project documentation, repository guidance, MIT license, JSON Schemas, synthetic examples, and a prompt template. No workflow or automated analysis is implemented.
 
-## Phase 2 — Manual analysis MVP (planned)
+## Phase 2, Step 1 — Data Contract Refinement (implemented)
+
+Candidate profiles support optional names, stable evidence IDs, categorized experience and projects, and analysis evidence references. The n8n workflow remains planned and is not implemented.
+
+## Phase 2, Step 2 — Manual analysis MVP (planned)
 
 Build one importable n8n workflow for manually supplied candidate-profile JSON, preferences JSON, and job-description text. Return validated, evidence-based suitability analysis and require human review. Keep credentials outside workflow exports.
 

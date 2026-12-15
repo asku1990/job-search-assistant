@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Require approval for unknown shell commands
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // Git inspection
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+
+    // Python validation and testing
+    { "action": "shell", "resource": ".venv/bin/python scripts/validate_data.py", "effect": "allow" },
+    { "action": "shell", "resource": ".venv/bin/python -m unittest discover -s tests -v", "effect": "allow" },
+
+    // Prevent automatic commits and pushes
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+
+    // Require approval outside the project
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}

@@ -5,7 +5,7 @@
   "description": "Reusable candidate information. Use synthetic values in repository examples.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["profile_id", "full_name", "summary", "skills", "experience", "education", "languages"],
+  "required": ["profile_id", "summary", "skills", "experience", "projects", "education", "languages"],
   "properties": {
     "profile_id": {
       "type": "string",
@@ -23,8 +23,9 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "evidence"],
+        "required": ["evidence_id", "name", "evidence"],
         "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
           "name": {"type": "string", "minLength": 1},
           "evidence": {"type": "string", "minLength": 1}
         }
@@ -35,8 +36,13 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["title", "organization", "description"],
+        "required": ["evidence_id", "experience_type", "title", "organization", "description"],
         "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
+          "experience_type": {
+            "type": "string",
+            "enum": ["professional_experience", "training", "ongoing_learning"]
+          },
           "title": {"type": "string", "minLength": 1},
           "organization": {"type": "string", "minLength": 1},
           "start_date": {"type": "string"},
@@ -45,13 +51,43 @@
         }
       }
     },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "title", "project_type", "responsibilities", "technologies", "outcomes"],
+        "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "project_type": {
+            "type": "string",
+            "enum": ["professional_project", "personal_project", "association_project"]
+          },
+          "organization": {"type": "string"},
+          "responsibilities": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          },
+          "technologies": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
     "education": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["qualification", "institution"],
+        "required": ["evidence_id", "qualification", "institution"],
         "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
           "qualification": {"type": "string", "minLength": 1},
           "institution": {"type": "string", "minLength": 1},
           "completion_year": {"type": "integer", "minimum": 1900, "maximum": 2100}
@@ -63,8 +99,9 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["language", "level"],
+        "required": ["evidence_id", "language", "level"],
         "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
           "language": {"type": "string", "minLength": 1},
           "level": {"type": "string", "minLength": 1}
         }
