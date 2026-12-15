@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/job-search-assistant/schemas/candidate-profile.schema.json",
+  "title": "Candidate Profile",
+  "description": "Reusable candidate information. Use synthetic values in repository examples.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "full_name", "summary", "skills", "experience", "education", "languages"],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "full_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "evidence"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "organization", "description"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "organization": {"type": "string", "minLength": 1},
+          "start_date": {"type": "string"},
+          "end_date": {"type": "string"},
+          "description": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["qualification", "institution"],
+        "properties": {
+          "qualification": {"type": "string", "minLength": 1},
+          "institution": {"type": "string", "minLength": 1},
+          "completion_year": {"type": "integer", "minimum": 1900, "maximum": 2100}
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "level"],
+        "properties": {
+          "language": {"type": "string", "minLength": 1},
+          "level": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

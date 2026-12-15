@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/job-search-assistant/schemas/suitability-analysis.schema.json",
+  "title": "Suitability Analysis",
+  "description": "Evidence-based advisory analysis. Schema validity does not verify factual accuracy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["analysis_id", "profile_id", "recommendation", "summary", "matches", "gaps", "unknowns", "human_review_required"],
+  "properties": {
+    "analysis_id": {"type": "string", "minLength": 1},
+    "profile_id": {"type": "string", "minLength": 1},
+    "recommendation": {
+      "type": "string",
+      "enum": ["strong_fit", "possible_fit", "weak_fit", "insufficient_information"]
+    },
+    "summary": {"type": "string", "minLength": 1},
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement", "evidence"],
+        "properties": {
+          "requirement": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement", "reason"],
+        "properties": {
+          "requirement": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement", "reason"],
+        "properties": {
+          "requirement": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "human_review_required": {"const": true}
+  }
+}

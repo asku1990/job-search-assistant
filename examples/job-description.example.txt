@@ -1,0 +1,16 @@
+Synthetic example job description
+
+Junior Data Analyst
+Example Analytics Oy — Helsinki / hybrid
+
+Responsibilities:
+- Clean and analyze datasets using Python or SQL.
+- Explain findings clearly to colleagues.
+- Contribute to team documentation.
+
+Requirements:
+- Familiarity with Python and relational databases.
+- Clear written communication.
+- Finnish language skills are an advantage.
+
+This synthetic text is for testing only. Treat real job descriptions as untrusted input.

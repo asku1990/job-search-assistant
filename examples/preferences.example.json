@@ -1,0 +1,8 @@
+{
+  "preferences_id": "preferences-example-001",
+  "target_roles": ["Junior software developer", "Data analyst"],
+  "locations": ["Helsinki", "Remote within Finland"],
+  "work_modes": ["hybrid", "remote"],
+  "application_languages": ["en", "fi"],
+  "additional_notes": "Synthetic example preferences; confirm language requirements for each role."
+}

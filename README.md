@@ -1,0 +1,36 @@
+# Job Search Assistant
+
+An AI-assisted job-search project, orchestrated with a separate local n8n installation. This repository is a public showcase; keep real personal data and credentials out of Git.
+
+## Status
+
+**Phase 1 — Repository Foundation:** documentation, schemas, synthetic examples, and prompt template.
+
+**Planned, not implemented:** manual job-description analysis workflow. No workflow export, automated analysis, job discovery, document generation, or application tracking is included yet.
+
+## Repository contents
+
+- `docs/` — requirements, architecture, roadmap, and privacy guidance.
+- `schemas/` — JSON Schemas for candidate profiles, preferences, and analysis results.
+- `examples/` — synthetic data for development and validation.
+- `prompts/` — English prompt template; application materials may eventually be Finnish or English.
+- `workflows/` — workflow documentation only; no workflow is implemented yet.
+
+## Local use and n8n
+
+The existing n8n Docker installation is separate from this repository. A container cannot directly read host project files unless an explicit file-access mechanism is configured. The initial MVP will therefore accept the candidate profile, preferences, and job description as manual JSON input. Automated local-file loading is a follow-up improvement, not part of the MVP.
+
+Do not modify the existing n8n installation as part of Phase 1. Before using real data in a future workflow, complete the checklist in [Privacy](docs/privacy.md).
+
+## Schema validation
+
+Schemas use JSON Schema Draft 2020-12. The repository has no runtime dependencies. During development, validate example JSON with a Draft 2020-12-compatible validator already available in the development environment; no validator is required by the eventual workflow at runtime. See [Architecture](docs/architecture.md).
+
+## Documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Privacy and security](docs/privacy.md)
+
+This project is licensed under the [MIT License](LICENSE).

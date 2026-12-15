@@ -1,0 +1,20 @@
+# Personal data and local-only files
+/private/
+*.secret
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# n8n local state if accidentally created in this repository
+.n8n/
+n8n_data/
+
+# Local tooling and generated files
+.DS_Store
+*.log
+*.tmp
+__pycache__/
+.venv/
+node_modules/

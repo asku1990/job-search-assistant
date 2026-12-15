@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/job-search-assistant/schemas/preferences.schema.json",
+  "title": "Job Search Preferences",
+  "description": "Candidate's job and application preferences.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["preferences_id", "target_roles", "locations", "work_modes", "application_languages"],
+  "properties": {
+    "preferences_id": {"type": "string", "minLength": 1},
+    "target_roles": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "locations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "work_modes": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["on-site", "hybrid", "remote"]}
+    },
+    "application_languages": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["en", "fi"]}
+    },
+    "additional_notes": {
+      "type": "string"
+    }
+  }
+}
