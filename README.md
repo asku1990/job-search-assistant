@@ -1,10 +1,13 @@
 # Job Search Assistant
 
-An AI-assisted job-search project, orchestrated with a separate local n8n installation. This repository is a public showcase; keep real personal data and credentials out of Git.
+![Status](https://img.shields.io/badge/status-under%20development-orange)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-## Status
+AI-assisted job search and application automation using n8n, structured data, and LLM workflows.
 
-**Phase 1 — Repository Foundation:** documentation, schemas, synthetic examples, and prompt template.
+## Project Status
+
+**Under active development.** Phase 1 — Repository Foundation is implemented: documentation, schemas, synthetic examples, and prompt template.
 
 **Planned, not implemented:** manual job-description analysis workflow. No workflow export, automated analysis, job discovery, document generation, or application tracking is included yet.
 
