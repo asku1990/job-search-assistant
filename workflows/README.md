@@ -9,4 +9,6 @@
 
 For another analysis, supply the profile and preferences as JSON and the job description as a string in **Edit Fields**. Review the recommendation yourself. Before using real data, see [Privacy](../docs/privacy.md); keep any workflow copies containing real input outside version control.
 
+For a classification check, use the bundled profile with a synthetic senior analyst posting that requires four years of professional data analysis, production SQL, and fluent Finnish. In one run with `gemini-3.8-flash`, the analysis reported fluent Finnish as a gap and the experience and production SQL requirements as unknown. Earlier runs with `gemini-3.5-flash-lite` sometimes treated unverified experience as a confirmed gap.
+
 The export embeds the analysis schema in **Structured Output Parser** and standalone Ajv validators in the two Code nodes. No extra n8n packages are required. If a repository schema changes, update the corresponding embedded validator and parser schema together.
