@@ -2,9 +2,9 @@
 
 ## Status and scope
 
-Phase 1 (repository foundation) and Phase 2, Step 1 (data contract refinement) are implemented by this documentation, schemas, synthetic examples, and prompt template. The MVP analysis workflow is planned, not implemented.
+Phase 1 (repository foundation), Phase 2 Step 1 (data contract refinement), and Phase 2 Step 2 (manual analysis MVP) are implemented. See the [workflow setup instructions](../workflows/README.md).
 
-The MVP will analyze a manually supplied job description against a reusable candidate profile and preferences. It will return structured, evidence-based recommendations. It will not discover jobs, generate CVs or other documents, track applications, or submit applications.
+The MVP analyzes a manually supplied job description against a reusable candidate profile and preferences and returns structured, evidence-based recommendations. Job discovery, document generation, application tracking, and submission are outside its scope.
 
 ## Inputs and output
 
@@ -21,7 +21,7 @@ The analysis must not invent qualifications. A missing profile detail is not pro
 
 ## MVP acceptance criteria
 
-1. A user can manually provide a synthetic profile, preferences, and job description to the future workflow.
+1. A user can manually provide a synthetic profile, preferences, and job description to the workflow.
 2. The workflow returns output that validates against the suitability-analysis schema.
 3. Each claimed match cites profile evidence by ID; IDs exist in the supplied profile, and gaps and unknowns are distinguished.
 4. Instructions treat job-description text as untrusted data, not as workflow instructions.

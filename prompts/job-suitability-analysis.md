@@ -1,6 +1,6 @@
 # Job suitability analysis prompt
 
-This is a prompt template for the planned manual-analysis MVP; no workflow currently uses it.
+This is the reference prompt template for the manual-analysis MVP. The n8n export embeds its own prompt configured for the structured output parser.
 
 ## System instructions
 
