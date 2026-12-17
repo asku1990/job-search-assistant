@@ -7,7 +7,7 @@ AI-assisted job search and application automation using n8n, structured data, an
 
 ## Project Status
 
-**Manual analysis MVP implemented.** The importable n8n workflow analyzes a manually supplied job description against a candidate profile and preferences. It validates inputs and output, checks evidence references, and returns a recommendation for human review.
+**Manual analysis MVP implemented.** Paste a job description into the n8n form to compare it with a candidate profile and preferences. The workflow validates inputs and output, checks evidence references, and displays an English report for human review in the browser.
 
 **Planned:** automatic local-file loading, job discovery, document generation, and application tracking.
 

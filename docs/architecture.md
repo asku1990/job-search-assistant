@@ -6,7 +6,7 @@ The repository foundation consists of JSON Schemas, synthetic examples, document
 
 ## MVP flow
 
-Manual JSON input (candidate profile and preferences) plus job-description text → input validation → Gemini analysis → structured parsing and output validation → human review.
+Candidate profile and preferences set in n8n plus job-description text entered in a form → input validation → model analysis → structured parsing and output validation → browser report for human review. The validated JSON remains available in the **Validate Analysis** node; the report formats it without another model call.
 
 The existing n8n Docker installation is separate from this repository. A container cannot access host files merely because they exist in the project directory; file access requires an explicitly configured mechanism such as a mounted volume and appropriate node permissions. The MVP avoids that dependency by using manual JSON input. Automated local file loading is a follow-up improvement.
 
@@ -18,6 +18,6 @@ Schemas use JSON Schema Draft 2020-12. Candidate profile evidence items have sta
 
 Python and `jsonschema` are development-only validation tools. `scripts/validate_data.py` checks schema definitions and validates synthetic JSON examples. In n8n, embedded Draft 2020-12 validators check the candidate profile and preferences before the model call and the parsed analysis after it. Code nodes also reject blank job descriptions, duplicate profile evidence IDs, mismatched profile IDs, and unknown analysis evidence references.
 
-Treat external job descriptions as untrusted input. Treat LLM output as untrusted too: parse it, validate its structure against the schema, and have a person review its claims before use. Schema validity does not establish factual accuracy or safety.
+Treat external job descriptions as untrusted input. Treat LLM output as untrusted too: parse it, validate its structure against the schema, escape its text before rendering it as HTML, and have a person review its claims before use. Schema validity does not establish factual accuracy or safety.
 
 Do not send more profile data to an external provider than needed for a specific analysis. The user must consider the selected provider's data handling and retention practices.
