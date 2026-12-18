@@ -2,6 +2,8 @@
 
 ## Run the manual analysis MVP
 
+Open n8n in your browser at **http://localhost:5678** when its Docker container publishes the default port `5678` on your computer. If your existing n8n setup uses a different host port or address, use that address instead; this repository does not configure or start the Docker installation.
+
 1. In n8n, open a new workflow and choose **⋯ → Import from File**. Select [`job-suitability-analysis.n8n.json`](job-suitability-analysis.n8n.json).
 2. Open **Google Gemini Chat Model** and select a Gemini API credential from n8n's credential store. If the configured `gemini-3.5-flash-lite` model is unavailable to your account, select an available Gemini text model.
 3. Click **Execute workflow**. If the form does not open automatically, open **Job Analysis Form → Test URL**. Paste [`examples/job-description.example.txt`](../examples/job-description.example.txt) into **Job description** and click **Analyze**. The workflow uses the bundled synthetic profile and preferences and displays an English report in the browser.
